@@ -2,6 +2,16 @@
   "name": "checkout-price-guard",
   "version": "1.0.0",
   "description": "Find checkouts where the browser decides the price: Stripe, PayPal and Lemon Squeezy payments whose amount, price ID or quantity come from the request.",
+  "keywords": [
+    "stripe",
+    "paypal",
+    "lemonsqueezy",
+    "payments",
+    "checkout",
+    "security",
+    "price-tampering",
+    "audit"
+  ],
   "type": "module",
   "bin": {
     "checkout-price-guard": "bin/checkout-price-guard.js"
@@ -16,15 +26,13 @@
   "engines": {
     "node": ">=18"
   },
-  "keywords": [
-    "stripe",
-    "paypal",
-    "lemonsqueezy",
-    "payments",
-    "checkout",
-    "security",
-    "price-tampering",
-    "audit"
-  ],
-  "license": "MIT"
+  "license": "MIT",
+  "homepage": "https://github.com/atlasworkingdev/checkout-price-guard#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/atlasworkingdev/checkout-price-guard.git"
+  },
+  "bugs": {
+    "url": "https://github.com/atlasworkingdev/checkout-price-guard/issues"
+  }
 }
