@@ -79,3 +79,26 @@ test('CLI', () => {
     p.cleanup();
   }
 });
+
+test('values destructured from the request body are traced to the payment', () => {
+  const p = makeProject({
+    'app/api/checkout/route.ts': [
+      'export async function POST(req: Request) {',
+      '  const { price, qty } = await req.json();',
+      '  return stripe.checkout.sessions.create({',
+      "    line_items: [{ price_data: { currency: 'eur', unit_amount: price * 100 }, quantity: qty }],",
+      '  });',
+      '}',
+    ].join('\n'),
+    'api/intent.js': 'export default async (req, res) => {\n  const amount = Number(req.body.amount);\n  await stripe.paymentIntents.create({ amount, currency: "eur" });\n};',
+  });
+  try {
+    assert.deepEqual(ids(check(p.root)), [
+      'PRICE001@api/intent.js:3',
+      'PRICE001@app/api/checkout/route.ts:4',
+      'PRICE003@app/api/checkout/route.ts:4',
+    ]);
+  } finally {
+    p.cleanup();
+  }
+});
