@@ -15,7 +15,7 @@ The cart computes the total in the browser, sends it to `/api/checkout`, and the
 
 | ID | Severity | Problem |
 | --- | --- | --- |
-| `PRICE001` | high | The amount charged comes from the request (`unit_amount: body.price * 100`, PayPal `value: req.body.total`, Lemon Squeezy `custom_price`) |
+| `PRICE001` | high | The amount charged comes from the request (`unit_amount: body.price * 100`, a `price` destructured from `req.json()`, PayPal `value: req.body.total`, Lemon Squeezy `custom_price`) |
 | `PRICE002` | medium | The Stripe price ID comes from the request and is not checked against a list |
 | `PRICE003` | low | The quantity comes from the request with no bounds |
 | `PRICE004` | medium | A client component computes a total and posts it to a payment endpoint |
@@ -27,7 +27,7 @@ It looks at files that create payments: Stripe Checkout sessions, Payment Intent
 No install needed and no dependencies. You need Node.js 18 or newer.
 
 ```bash
-npx github:atlasworkingdev/checkout-price-guard 
+npx github:atlasworkingdev/checkout-price-guard
 ```
 
 Or clone it and run it directly:
@@ -75,7 +75,7 @@ await stripe.checkout.sessions.create({
 
 ## Limits
 
-Pattern-based: when the amount goes through several variables before reaching Stripe, it may not be traced. A clean result means the obvious patterns are absent, not that every flow is safe. Test it yourself too: change the amount in the request with your browser's dev tools and see what Stripe charges.
+Pattern-based: it follows values read directly from the request body (`const { price } = await req.json()`), but when the amount goes through several functions before reaching Stripe, it may not be traced. A clean result means the obvious patterns are absent, not that every flow is safe. Test it yourself too: change the amount in the request with your browser's dev tools and see what Stripe charges.
 
 ## Development
 
